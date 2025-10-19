@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>야구 스코어보드 오버레이</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: transparent; /* 투명 배경 */
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+    }
+    .scoreboard {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.6);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+    .team {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 20px;
+    }
+    .team .name {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .team .score {
+      font-size: 72px;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+    .info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-left: 40px;
+      font-size: 20px;
+    }
+    .info .inning {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+    .info .count {
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="scoreboard">
+  <div class="team home">
+    <div class="name" id="homeName">HOME TEAM</div>
+    <div class="score" id="homeScore">0</div>
+  </div>
+  <div class="team away">
+    <div class="name" id="awayName">AWAY TEAM</div>
+    <div class="score" id="awayScore">0</div>
+  </div>
+  <div class="info">
+    <div class="inning" id="inning">1회초</div>
+    <div class="count" id="count">B0 S0 O0</div>
+  </div>
+</div>
+
+<script>
+  // 스코어보드 값을 동적으로 바꿀 수 있는 함수
+  function updateScore(homeName, awayName, homeScore, awayScore, inningText, countText) {
+    document.getElementById('homeName').textContent = homeName;
+    document.getElementById('awayName').textContent = awayName;
+    document.getElementById('homeScore').textContent = homeScore;
+    document.getElementById('awayScore').textContent = awayScore;
+    document.getElementById('inning').textContent = inningText;
+    document.getElementById('count').textContent = countText;
+  }
+
+  // 예시: 호출해서 값 변경 가능
+  // updateScore('팀A', '팀B', 5, 3, '8회말', 'B4 S2 O1');
+</script>
+
+</body>
+</html>
